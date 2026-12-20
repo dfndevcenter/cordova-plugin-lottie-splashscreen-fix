@@ -9,8 +9,6 @@
         <clobbers target="lottie.splashscreen" />
     </js-module>
 
-	<hook type="after_plugin_install" src="hooks/after_plugin_install/010-fix-lottie-deployment-target.js" />
-
     <platform name="android">
         <config-file target="res/xml/config.xml" parent="/*">
             <feature name="LottieSplashScreen">
@@ -30,6 +28,8 @@
     </platform>
 
     <platform name="ios">
+	    <hook type="after_prepare" src="hooks/after_prepare/fix-lottie-deployment-target.js" />
+		
         <config-file target="config.xml" parent="/*">
             <feature name="LottieSplashScreen">
                 <param name="ios-package" value="LottieSplashScreen" />
